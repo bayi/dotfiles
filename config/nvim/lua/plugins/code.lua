@@ -30,6 +30,21 @@ local function setup_lsp()
     },
   })
 
+  -- Csak valódi tailwind projektben induljon: az lspconfig `.git` fallbackje bármelyik repóban elindítja,
+  -- és a scanner követi a symlinkeket (pl. BarniSoC2 `root -> /`) → az egész fájlrendszert bejárja, OOM.
+  vim.lsp.config("tailwindcss", {
+    root_dir = function(bufnr, on_dir)
+      local util = require "lspconfig.util"
+      local fname = vim.api.nvim_buf_get_name(bufnr)
+      local markers = { "tailwind.config.js", "tailwind.config.cjs", "tailwind.config.mjs", "tailwind.config.ts" }
+      markers = util.insert_package_json(markers, "tailwindcss", fname)
+      local found = vim.fs.find(markers, { path = fname, upward = true })[1]
+      if found then
+        on_dir(vim.fs.dirname(found))
+      end
+    end,
+  })
+
   vim.lsp.config("intelephense", {
     settings = {
       intelephense = {
