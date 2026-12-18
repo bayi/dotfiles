@@ -1,7 +1,7 @@
 // -*- mode: jsonc -*-
 {
     "layer": "top", // Waybar at top layer
-    // "height": 32, // Waybar height (to be removed for auto height)
+    "height": 29,
     "spacing": 2, // Gaps between modules (4px)
     "modules-left": [
         "custom/apps",
@@ -174,7 +174,7 @@
       "interval": 30,
       "format": " {percentage_free}%",
       "unit": "GB",
-      "path": "/",
+      "paths": ["/"],
       "states": {
         "low": 25,
         "normal": 50,
