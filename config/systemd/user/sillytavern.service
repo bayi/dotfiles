@@ -6,8 +6,8 @@ ExecStart=/usr/bin/bash start.sh
 WorkingDirectory=/mnt/nfs/homes/bayi/Containers/AI/sillytavern/SillyTavern
 Restart=always
 RestartSec=10
-StandardOutput=journal
-StandardError=journal
+StandardOutput=append:/mnt/nfs/homes/bayi/Containers/AI/sillytavern/SillyTavern/service.log
+StandardError=append:/mnt/nfs/homes/bayi/Containers/AI/sillytavern/SillyTavern/service.log
 SyslogIdentifier=ST
 Environment=NODE_ENV=production
 
